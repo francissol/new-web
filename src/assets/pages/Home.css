@@ -1,0 +1,164 @@
+/* Importar fuentes modernas */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
+:root {
+  --primary-purple: #9b4dca;
+  --dark-purple: #6a1b9a;
+  --bg-gray: #f8f9fa;
+  --text-main: #2d3436;
+  --text-muted: #636e72;
+}
+
+body {
+  background-color: var(--bg-gray);
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  color: var(--text-main);
+}
+
+.home {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* --- HEADER (Tu favorito original) --- */
+.home-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 0;
+  text-align: center;
+}
+.titulo {
+  font-family: 'Merriweather', 'Georgia', serif; /* Tipografía elegante tipo periódico */
+  font-size: 3rem; /* Tamaño grande para titular */
+  font-weight: 700; /* Negrita marcada */
+  color: #2c1a0f; /* Marrón oscuro, como tinta de periódico */
+  letter-spacing: 1px; /* Espaciado entre letras para claridad */
+  text-transform: uppercase; /* Todo en mayúsculas para impacto */
+  text-shadow: 
+      2px 2px 0 #6e0495, /* Sutil relieve */
+      4px 4px 5px rgba(0,0,0,0.3); /* Sombra más profunda */
+  background: linear-gradient(to right, #ffffff, #ffffff); /* Sutil degradado tipo vintage */
+ 
+  -webkit-text-fill-color: transparent; /* Para aplicar el degradado al texto */
+  border-bottom: 2px solid #2c1a0f; /* Línea decorativa tipo periódico */
+  padding-bottom: 5px;
+  display: inline-block;
+}
+
+.date {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #8b7d6b; 
+}
+
+/* --- NAV Y BOTONES NÍTIDOS (Lo nuevo) --- */
+.home-nav {
+  background: var(--primary-purple);
+  padding: 12px 25px;
+  border-radius: 50px; /* Estilo píldora moderna */
+  box-shadow: 0 10px 25px rgba(155, 77, 202, 0.2);
+  margin-bottom: 40px;
+}
+
+.home-nav form, .home-nav div {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* ESTILO NÍTIDO PARA INPUTS Y SELECTS */
+.home-nav input, 
+.home-nav select {
+  background: rgba(255, 255, 255, 0.15); /* Transparencia elegante */
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  padding: 8px 16px;
+  color: white;
+  font-size: 0.9rem;
+  outline: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  appearance: none; /* Quita el diseño feo de Windows */
+}
+
+/* Flecha personalizada para los selects */
+.home-nav select {
+  padding-right: 35px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='white' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: calc(100% - 12px) center;
+}
+
+.home-nav input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.home-nav input:focus, 
+.home-nav select:focus {
+  background: white;
+  color: var(--primary-purple);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.2);
+}
+
+/* --- CONTENIDO PRINCIPAL (Tu favorito original) --- */
+.main-content {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 30px;
+  align-items: start;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+/* Noticia destacada */
+.news-grid > *:first-child {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
+  background: white;
+  padding: 15px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* --- SIDEBAR FRASE (Tu favorito original) --- */
+.sidebar-content {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  border-left: 5px solid var(--primary-purple);
+  position: sticky;
+  top: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.sidebar-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--primary-purple);
+  margin-top: 0;
+}
+
+.sidebar-content p {
+  font-style: italic;
+  line-height: 1.6;
+  font-size: 1.1rem;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 900px) {
+  .main-content { grid-template-columns: 1fr; }
+  .news-grid > *:first-child { grid-template-columns: 1fr; }
+  .home-nav { border-radius: 15px; } /* Menos redondeado en móvil */
+}
